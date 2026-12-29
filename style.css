@@ -1,0 +1,66 @@
+:root{--ink:#18362c;--green:#164b38;--muted:#62756a;--line:#dce6dc;--bg:#f4f7f3;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}*{box-sizing:border-box}body{margin:0;font-size:16px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;min-height:42px;font-weight:650}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a2c58c;outline-offset:2px}header{height:76px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;background:var(--green);color:white}.brand{display:flex;gap:13px;align-items:center}.logo{width:42px;height:42px;display:grid;place-items:center;font-size:24px;background:#d6edb8;color:var(--green);border-radius:11px}.brand strong{display:block;font-size:21px;letter-spacing:.07em}.brand small{color:#c7dcca;font-size:13px}.badge{font-size:13px;border:1px solid #89b29e;padding:6px 10px;border-radius:999px;white-space:nowrap}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1400px;margin:auto}nav{padding:25px 16px;display:flex;flex-direction:column;gap:8px;border-right:1px solid var(--line);min-height:calc(100vh - 76px)}.nav{width:100%;text-align:left;background:transparent;color:#47675a;padding:12px 14px;white-space:nowrap}.nav.active{background:#dcebd5;color:var(--green)}nav aside{margin-top:24px;padding:12px;color:var(--muted);font-size:14px;line-height:1.6;border:1px solid var(--line);border-radius:9px}main{max-width:1060px;width:100%;padding:28px 34px 60px;margin:auto}.intro{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.eyebrow{font-size:13px;font-weight:750;color:#486b4d;letter-spacing:.08em}h1{font-size:32px;margin:6px 0}p{margin:8px 0;line-height:1.6;color:var(--muted)}h2{font-size:20px;margin:0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.metrics div{padding:18px;background:white;border:1px solid var(--line);border-radius:13px}.metrics span{display:block;color:var(--muted);font-size:14px}.metrics strong{font-size:28px;display:block;margin-top:5px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:15px;box-shadow:0 2px 6px #1d453b06}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.tag{font-size:13px;font-weight:650;color:#486b4d;background:#ebf2e6;white-space:nowrap;border-radius:6px;padding:5px 8px}.inputs{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:12px;margin:12px 0 16px}label{display:flex;flex-direction:column;gap:7px;font-weight:650;font-size:14px}input,select,textarea{min-width:0;border:1px solid #cbd8cd;background:#fbfdfa;color:var(--ink);padding:11px 12px;border-radius:8px;width:100%;min-height:44px}textarea{resize:vertical;line-height:1.75}.primary{background:var(--green);color:#fff;padding:11px 18px}.primary:hover{background:#266649}.secondary{color:var(--green);background:#e8f0e4;padding:10px 14px}.textbtn{color:#23624a;background:transparent;padding:10px 0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.bottom{justify-content:flex-end}.notice{padding:12px 14px;color:#72501d;background:#fff4d9;border:1px solid #f0dfbc;border-radius:8px;margin:12px 0;line-height:1.5;font-size:14px}.hidden{display:none!important}.hint{font-size:14px;margin-bottom:13px}.draft-row{display:grid;grid-template-columns:2fr .8fr 1fr 1fr 36px;gap:8px;align-items:end;padding:13px 0;border-bottom:1px solid var(--line)}.draft-row label{font-size:13px;color:var(--muted);gap:5px}.warn-input{border-color:#d59a43;background:#fff8e6}.remove{background:#f6eeea;color:#813c25;font-size:20px;padding:4px;min-width:34px}.line-warning{grid-column:1/-1;color:#934522;font-size:14px;margin:0}.total{display:flex;justify-content:space-between;align-items:center;background:#edf3ea;border-radius:9px;padding:16px;margin-top:10px;font-weight:700}.total small{font-weight:400;color:var(--muted);display:block;font-size:13px}.total strong{font-size:23px}.empty{text-align:center;padding:32px 15px;color:var(--muted);border:1px dashed var(--line);border-radius:9px;margin:10px 0}.order-card{border:1px solid var(--line);border-radius:10px;padding:15px;margin:12px 0}.order-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.order-top h3{margin:0;font-size:18px}.order-meta{color:var(--muted);font-size:14px;margin:8px 0}.order-detail{font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.order-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{font-size:13px;background:#e4efe0;color:var(--green);border-radius:5px;padding:5px 8px}.chip.warn{background:#fcecc9;color:#815019}.line-list{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:12px;min-width:390px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:13px 10px;font-size:15px;vertical-align:top}th{color:var(--muted);font-weight:650;background:#f3f7f2}td strong{font-size:17px}.catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:16px}.catalog button{background:#f1f5ef;text-align:left;font-size:14px;color:var(--ink);padding:10px;line-height:1.4}.catalog small{display:block;font-size:12px;color:var(--muted);font-weight:400}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17352c;color:white;border-radius:9px;padding:13px 18px;box-shadow:0 4px 16px #0002;z-index:10;max-width:95vw}footer{color:var(--muted);font-size:13px;text-align:center;padding:10px}
+@media(max-width:760px){header{padding:0 16px;height:68px}.brand strong{font-size:19px}.layout{display:block}nav{min-height:0;flex-direction:row;position:sticky;top:0;background:var(--bg);z-index:3;overflow:auto;gap:5px;padding:10px 12px;border:0;border-bottom:1px solid var(--line)}.nav{width:auto;font-size:14px;padding:8px 10px}nav aside{display:none}main{padding:20px 14px 40px}.intro{align-items:flex-start}h1{font-size:27px}.intro p{font-size:14px}.intro .secondary{max-width:108px;font-size:14px}.metrics{gap:7px}.metrics div{padding:12px 10px}.metrics strong{font-size:24px}.metrics span{font-size:12px}.panel{padding:16px}.inputs{grid-template-columns:1fr 1fr}.inputs label:first-child{grid-column:1/-1}.draft-row{grid-template-columns:1.2fr 1fr 34px}.draft-row label:first-child{grid-column:1/-1}.draft-row label:nth-child(4){grid-column:1/3;grid-row:3}.draft-row .remove{grid-column:3;grid-row:3}.draft-row label:nth-child(3){grid-column:2/4}.line-warning{grid-row:4}.panel-title h2{font-size:18px}.total strong{font-size:20px}.total{gap:8px}.bottom>button{flex:1}.catalog{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}}
+/* 快速調價：桌面雙欄、手機單欄，品項和單位始終可辨識 */
+.quick-panel{border-color:#b6d3b2}.quick-desc{margin:7px 0 0}.quick-add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-bottom:14px}.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.quick-row{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#f9fcf8;min-width:0}.quick-label{display:flex;align-items:center;gap:8px;margin-bottom:8px}.quick-label strong{font-size:17px;overflow-wrap:anywhere}.quick-unit{background:#e8f0e4;color:var(--green);font-size:14px;border-radius:6px;padding:3px 7px}.unpin{margin-left:auto;color:var(--muted);background:transparent;font-size:14px;padding:5px 8px;min-height:36px}.unpin:hover{background:#e8f0e4}.quick-row small{display:block;margin-top:5px;color:var(--muted);font-size:14px}.quick-input{font-weight:500}.quick-input input{background:#fff;font-size:18px}.quick-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}button:disabled{cursor:not-allowed;opacity:.55}
+@media(max-width:600px){.quick-grid{grid-template-columns:1fr}.quick-add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.quick-add button{grid-column:1/-1}.quick-footer{position:sticky;bottom:0;padding:12px 0;background:#fff;z-index:2}.quick-row{padding:10px 12px}.quick-input input{min-height:46px}}
+.quick-head-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-end;white-space:nowrap}.quick-head-actions a{color:var(--green);font-size:14px;text-underline-offset:3px}#allPrices{scroll-margin-top:65px}.quick-footer{position:sticky;bottom:0;background:#fff;z-index:2;padding-bottom:8px}@media(min-width:1150px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* 上青果菜行品牌風格：自然深綠、明確文字層級、清爽作業介面 */
+:root{--ink:#19372a;--green:#275636;--muted:#5d6c61;--line:#dae5da;--bg:#eef3ed;--brand-dark:#214a30;--brand-light:#e6f4d7}
+body{font-variant-numeric:tabular-nums}
+header{height:88px;background:var(--brand-dark);padding:0 34px;border-bottom:4px solid #9dc77d}
+.brand{min-width:0;gap:0}
+.wordmark{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+.brand-name{font-size:26px;letter-spacing:.13em;line-height:1.2;font-weight:850;color:#f1ffe4;white-space:nowrap}
+.brand-caption{font-size:13px;letter-spacing:.055em;color:#cfe0cb;font-weight:500;white-space:nowrap}
+.badge{border-color:#6f9174;background:#2f5b3d;color:#edf7e8}
+.layout{max-width:1500px;grid-template-columns:224px minmax(0,1fr)}
+nav{padding:25px 14px;background:#f9fcf8;border-right:1px solid var(--line);min-height:calc(100vh - 88px);gap:6px}
+.nav{color:#4e6254;border-radius:8px;min-height:48px;transition:background .15s ease,color .15s ease}
+.nav:hover{background:#e8efe6;color:var(--ink)}
+.nav.active{background:#dcedd4;color:#245531;font-weight:750;box-shadow:inset 3px 0 #3c7947}
+nav aside{background:#eff5ee;border-color:#d8e6d6;color:#506358;line-height:1.7}
+main{padding-top:30px;max-width:1110px}
+.eyebrow{color:#345f3d;font-size:14px;font-weight:650;letter-spacing:.02em}
+h1{color:#1b3d28;letter-spacing:.01em;margin:8px 0}
+h2{color:#234b30;letter-spacing:.01em}
+.intro{margin-bottom:24px}
+.metrics{gap:14px}
+.metrics div{border-radius:12px;border:1px solid #d5e1d4;background:#fff;padding:19px 21px}
+.metrics div:first-child{background:#2a5e39;border-color:#2a5e39;color:#fff}
+.metrics div:first-child span{color:#d7ead6}
+.metrics strong{font-weight:750;letter-spacing:-.035em}
+.metrics div:last-child strong{color:#9a6331}
+.panel{border:1px solid #dbe5d9;border-radius:13px;box-shadow:0 3px 14px #284a2a08}
+.panel-title{padding-bottom:11px;border-bottom:1px solid #e8efe5;margin-bottom:14px}
+.tag{background:#e6f0df;border:1px solid #d5e5cb;color:#355c3b;font-weight:650}
+.primary{background:#2a633a;border:1px solid #2a633a;box-shadow:0 2px 3px #173a2020}
+.primary:hover{background:#214f2e;border-color:#214f2e}
+.secondary{background:#edf4e9;color:#285632;border:1px solid #dbe8d6}
+.secondary:hover{background:#e1eedb}
+input,select,textarea{border:1px solid #cbdcc9;border-radius:8px;background:#fbfdfa}
+input:focus,textarea:focus,select:focus{border-color:#699a68}
+.total{background:#eaf3e6;border:1px solid #d9e8d4}
+.quick-panel{border-color:#a7c6a3;background:#fff}
+.quick-row{background:#f7fbf5;border-color:#d6e5d3}
+.quick-unit,.chip{background:#e4efdd;color:#315c36}
+.quick-row input{background:#fff}
+.catalog button{border:1px solid #e2ebe0;background:#f6faf4}
+.catalog button:hover{border-color:#a7c6a3;background:#e7f1e3}
+footer{font-size:13px;letter-spacing:.015em}
+@media(max-width:760px){
+ header{height:76px;padding:0 16px;border-bottom-width:3px;gap:12px}
+ .brand-name{font-size:22px;letter-spacing:.10em}
+ .brand-caption{font-size:12px;letter-spacing:0}
+ .badge{font-size:12px;padding:5px 8px}
+ .layout{display:block}
+ nav{min-height:0;background:#f9fcf8;border-right:0;border-bottom:1px solid var(--line);gap:4px;padding:8px 12px;overscroll-behavior-x:contain}
+ .nav{min-height:42px;padding:9px 10px}
+ .nav.active{box-shadow:inset 0 -3px #3c7947}
+ main{padding:22px 14px 40px}
+ .intro{margin-bottom:18px}
+ .metrics{gap:7px}
+ .metrics div{padding:13px 10px}
+ .metrics span{font-size:13px}
+ .panel-title{padding-bottom:10px}
+}
+@media(max-width:345px){header{padding:0 12px}.brand-name{font-size:20px}.brand-caption{font-size:11px}.badge{font-size:11px}}
