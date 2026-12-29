@@ -190,6 +190,39 @@ function summarize(orders,q=''){
 }
 function summaryData(){return summarize(state.orders.filter(o=>!$('summaryDate').value||o.delivery===$('summaryDate').value),$('summarySearch').value.trim())}
 function renderSummary(){const rows=summaryData();$('summaryList').innerHTML=rows.length?'<div class="line-list"><table><thead><tr><th>品項</th><th>總數量</th><th>客戶明細</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+enc(r.name)+'</td><td><strong>'+format(r.qty)+'</strong> '+enc(r.unit||'')+(r.pending?' <span class="chip warn">待確認單位</span>':'')+'</td><td>'+r.details.map(enc).join('<br>')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">此出貨日尚無符合條件的訂單。</div>'}
+// 大市場叫貨單：只複製訂購需求總量，不傳送任何客戶或收款資料。
+let procurementSignature='';
+function procurementData(){
+ const date=$('summaryDate').value, scope=$('procScope').value;
+ const orders=state.orders.filter(o=>o.delivery===date&&(scope==='all'||!o.done));
+ const rows=summarize(orders);
+ return {date,scope,rows,signature:JSON.stringify([date,scope,$('procSupplier').value,$('procNote').value,orders.map(o=>[o.id,o.done,o.lines.map(r=>[r.name,r.qty,r.unit,r.unitPending])])])}
+}
+function markProcStale(){
+ if(!procurementSignature)return;
+ if(procurementData().signature!==procurementSignature){$('copyProc').disabled=true;$('procStatus').textContent='出貨日、叫貨條件或訂單已有變動，請重新產生叫貨單後再複製。';$('procStatus').classList.add('warning-text')}
+}
+$('generateProc').onclick=()=>{
+ const d=procurementData();if(!d.date){toast('請先選定出貨日期');return}
+ const valid=d.rows.filter(r=>!r.pending&&r.unit),missing=d.rows.filter(r=>r.pending||!r.unit);
+ if($('procText').value&&procurementSignature&&$('procText').dataset.edited==='true'&&!confirm('重新產生會取代目前自行調整的叫貨文字，確定繼續？'))return;
+ const supplier=$('procSupplier').value.trim(),note=$('procNote').value.trim();
+ $('procText').value=valid.length?['上青果菜行｜'+d.date+' 叫貨單',...(supplier?['供應商：'+supplier]:[]),'',...valid.map(r=>r.name+' '+format(r.qty)+r.unit),...(note?['','備註：'+note]:[])].join('\n'):'';
+ $('procText').dataset.edited='false';procurementSignature=d.signature;
+ $('procStatus').classList.remove('warning-text');$('procStatus').textContent=valid.length?'已彙整 '+valid.length+' 個品項／單位，可調整數量後複製。':'當日沒有已確認單位的叫貨品項。';
+ notice('procMissing',missing.length?'尚有 '+missing.length+' 筆未確認單位，未加入叫貨單：'+missing.map(r=>r.name+' '+format(r.qty)+(r.unit?'（建議 '+r.unit+'）':'')).join('、')+'。請回訂單紀錄確認再產生。':'');
+ $('copyProc').disabled=!valid.length;
+};
+for(const id of ['summaryDate','procScope','procSupplier','procNote'])$(id).addEventListener('input',markProcStale);
+$('procText').addEventListener('input',()=>{$('procText').dataset.edited='true';$('copyProc').disabled=!$('procText').value.trim()||!procurementSignature||procurementData().signature!==procurementSignature});
+$('copyProc').onclick=async()=>{
+ if(!procurementSignature||procurementData().signature!==procurementSignature){markProcStale();return}
+ let val=$('procText').value.trim();if(!val){toast('請先產生叫貨單');return}
+ try{await navigator.clipboard.writeText(val);toast('已複製叫貨文字，請貼到供應商 LINE。')}catch{
+  $('procText').focus();$('procText').select();$('procText').setSelectionRange(0,$('procText').value.length);
+  if(document.execCommand('copy'))toast('已複製叫貨文字');else toast('文字已選取，請手動複製。');
+ }
+};
 // 常改售價清單以品項 + 計價單位為識別，獨立於訂單與正式售價。
 const leafyNames=[...new Set(catalog.filter(p=>p.sub==='葉菜類').map(p=>p.name))];
 const initialQuickPins=()=>leafyNames.flatMap(name=>{
@@ -329,7 +362,7 @@ async function loadMarket(reopen=false){
  }catch{marketError='目前無法直接取得最新行情（可能休市或來源限制）。請開啟官方行情站查詢。';$('marketStatus').textContent=marketRows.length?'暫無新資料，顯示上次交易日':'即時行情暫無法取得';if(!marketRows.length)$('marketTicker').textContent='請查看行情明細與原站連結'}
  finally{marketLoading=false;if(reopen&&$('detailDialog').open)showMarket()}
 }
-function renderAll(){updateMetrics();renderOrders();renderSummary();renderPrices();renderQuick();renderCatalog();renderFinance()}
+function renderAll(){updateMetrics();renderOrders();renderSummary();markProcStale();renderPrices();renderQuick();renderCatalog();renderFinance()}
 $('orderDate').value=TOMORROW;$('summaryDate').value=TOMORROW;$('delivery').value=TOMORROW;$('financeStart').value=localDate(-6);$('financeEnd').value=TOMORROW;
 for(const id of ['orderDate','orderSearch','orderFilter'])$(id).addEventListener('input',renderOrders);
 for(const id of ['summaryDate','summarySearch'])$(id).addEventListener('input',renderSummary);
