@@ -335,4 +335,4 @@ for(const id of ['orderDate','orderSearch','orderFilter'])$(id).addEventListener
 for(const id of ['summaryDate','summarySearch'])$(id).addEventListener('input',renderSummary);
 for(const id of ['financeStart','financeEnd','financeScope'])$(id).addEventListener('input',renderFinance);
 $('catalogSearch').addEventListener('input',renderCatalog);$('priceSearch').addEventListener('input',renderPrices);
-populateDatalist();renderDraft();if(isNew)addDemo(true);else{persist();renderAll()}loadMarket();setInterval(()=>{if(!document.hidden)loadMarket()},30*60*1000);
+populateDatalist();renderDraft();if(!state.demoInitialized&&(isNew||!state.orders.length)){state.demoInitialized=true;addDemo(true)}else{state.demoInitialized=true;persist();renderAll()}loadMarket();setInterval(()=>{if(!document.hidden)loadMarket()},30*60*1000);
